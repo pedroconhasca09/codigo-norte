@@ -24,3 +24,8 @@ body {
 a {
   color: inherit;
 }
+
+:focus-visible {
+  outline: 3px solid var(--cn-foco);
+  outline-offset: 3px;
+}
