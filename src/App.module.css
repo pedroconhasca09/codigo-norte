@@ -1,0 +1,118 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--cn-papel);
+  color: var(--cn-tinta);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--cn-linha);
+  background-color: color-mix(in srgb, var(--cn-papel) 92%, white 8%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:focus-visible,
+.navList a:focus-visible {
+  outline: 2px solid var(--cn-verde-direcao);
+  outline-offset: 3px;
+  border-radius: var(--cn-raio-pequeno);
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.overline {
+  margin: 0;
+  font-family: var(--cn-fonte-tecnica);
+  color: var(--cn-texto-suave);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brandText strong {
+  font-size: 1.15rem;
+}
+
+.navList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: var(--cn-raio-pequeno);
+  text-decoration: none;
+  color: var(--cn-azul-norte);
+  font-weight: 600;
+}
+
+.navList a:hover {
+  background: color-mix(in srgb, var(--cn-verde-direcao) 14%, transparent 86%);
+}
+
+.main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.25rem;
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+}
+
+.section h1 {
+  margin: 0;
+  color: var(--cn-azul-norte);
+  font-size: clamp(1.7rem, 3.3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.section p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+}
+
+.note {
+  color: var(--cn-texto-suave);
+  font-size: 0.98rem;
+}
+
+.footer {
+  border-top: 1px solid var(--cn-linha);
+  padding: 1.25rem 1.5rem;
+  color: var(--cn-texto-suave);
+  font-family: var(--cn-fonte-tecnica);
+  font-size: 0.88rem;
+}

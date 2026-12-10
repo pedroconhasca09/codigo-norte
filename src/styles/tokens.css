@@ -1,0 +1,18 @@
+:root {
+  --cn-azul-norte: #0b1f3a;
+  --cn-verde-direcao: #00a887;
+  --cn-lima-progresso: #b7e33c;
+  --cn-papel: #f6f8f5;
+  --cn-tinta: #13243d;
+  --cn-texto-suave: #5f7086;
+  --cn-linha: #dce5eb;
+
+  --cn-fonte-principal:
+    Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cn-fonte-tecnica:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --cn-raio-pequeno: 10px;
+  --cn-raio-medio: 16px;
+  --cn-raio-grande: 24px;
+}
