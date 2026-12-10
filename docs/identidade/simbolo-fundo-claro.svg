@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Código Norte</title>
+  <desc id="desc">Letra N formada por um caminho do ponto inicial até uma seta para o norte.</desc>
+  <path d="M31 93V31L81 85V29" fill="none" stroke="#0B1F3A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81 10L96 31L81 26L66 31Z" fill="#00A887"/>
+  <circle cx="31" cy="93" r="8" fill="#00A887"/>
+</svg>

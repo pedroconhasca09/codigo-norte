@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Código Norte</title>
+  <desc id="desc">Carreiras, stacks e salários para quem está começando em desenvolvimento.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#17365E" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0B1F3A"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.55"/>
+  <g transform="translate(92 118) scale(2.55)">
+    <rect width="120" height="120" rx="26" fill="#102A4C"/>
+    <path d="M31 93V31L81 85V29" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81 10L96 31L81 26L66 31Z" fill="#B7E33C"/>
+    <circle cx="31" cy="93" r="8" fill="#00A887"/>
+  </g>
+  <text x="468" y="238" font-family="Inter, Arial, Helvetica, sans-serif" font-size="92" font-weight="850" letter-spacing="-4" fill="#FFFFFF">Código <tspan fill="#B7E33C">Norte</tspan></text>
+  <text x="472" y="318" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" fill="#C8D5E2">Carreiras, stacks e salários para quem</text>
+  <text x="472" y="366" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" fill="#C8D5E2">está começando em desenvolvimento.</text>
+  <text x="472" y="452" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" letter-spacing="2" fill="#00A887">FUNDAMENTOS · DADOS · MENOS RUÍDO · IA COM CRITÉRIO</text>
+</svg>
