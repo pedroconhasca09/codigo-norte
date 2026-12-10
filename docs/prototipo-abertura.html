@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Norte — Carreiras, stacks e salários para quem está começando em desenvolvimento</title>
+<meta name="description" content="Um guia informativo para escolher carreira e stack, entender salários, estudar melhor e usar IA com critério.">
+<style>
+:root{
+  --navy:#0b1f3a;--navy2:#102a4c;--teal:#00a887;--lime:#b7e33c;--paper:#f6f8f5;
+  --ink:#13243d;--muted:#5f7086;--line:#dce5eb;--white:#fff;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink)}
+a{color:inherit}.skip{position:absolute;left:-999px;top:12px;background:#fff;color:var(--navy);padding:10px 14px;border-radius:10px;z-index:50}.skip:focus{left:12px}
+.progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));z-index:60}
+header{position:sticky;top:0;z-index:40;background:rgba(246,248,245,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.035em;font-size:20px;color:var(--navy)}
+.brand svg{width:40px;height:40px}.brand span{color:var(--teal)}
+nav{display:flex;gap:22px;font-size:14px;color:#40536a}nav a{text-decoration:none}nav a:hover,nav a:focus{color:var(--teal)}
+.menu-button{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(183,227,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(183,227,60,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.hero-inner{position:relative;max-width:1180px;margin:auto;padding:76px 24px 72px;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--lime)}
+h1{font-size:clamp(44px,6.4vw,76px);line-height:.98;letter-spacing:-.055em;margin:22px 0 22px;max-width:720px}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.6;color:#c8d5e2;max-width:680px;margin:0}
+.signature{margin-top:22px;font-weight:750;color:#fff}.signature span{color:var(--lime)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.button{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 20px;text-decoration:none;font-weight:800;border:1px solid transparent}
+.button.primary{background:var(--lime);color:var(--navy)}.button.secondary{border-color:#365476;color:#fff;background:rgba(255,255,255,.04)}
+.micro{font-size:13px;color:#9fb2c7;margin-top:18px;line-height:1.5}
+.map-card{background:rgba(16,42,76,.88);border:1px solid #294563;border-radius:28px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.24)}
+.map-head{display:flex;justify-content:space-between;gap:16px;align-items:start}.map-head strong{font-size:18px}.coord{font-family:var(--mono);font-size:12px;color:var(--lime);letter-spacing:.08em}
+.route{margin:26px 0 8px}.route svg{width:100%;height:auto;display:block}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.legend div{border:1px solid #294563;border-radius:14px;padding:13px;background:rgba(255,255,255,.035)}
+.legend b{display:block;font-size:14px}.legend span{font-size:13px;color:#aebfd2;line-height:1.4}
+main section{max-width:1180px;margin:auto;padding:72px 24px}
+.section-kicker{font-family:var(--mono);color:var(--teal);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.045em;line-height:1.05;color:var(--navy);margin:14px 0 16px;max-width:800px}
+.section-lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:820px;margin:0}
+.diagnostic{margin-top:36px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 14px 36px rgba(11,31,58,.06)}
+.question{padding:20px 0;border-bottom:1px solid var(--line)}.question:first-child{padding-top:0}.question:last-child{border-bottom:0;padding-bottom:0}
+.question h3{margin:0 0 14px;font-size:17px;color:var(--navy)}.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;border:1px solid var(--line);background:#fbfcfb;color:#33465e;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--teal)}.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.result{position:sticky;top:92px;background:var(--navy);color:#fff;border-radius:24px;padding:28px;overflow:hidden}
+.result:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(183,227,60,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(183,227,60,.06) 1px,transparent 1px);background-size:36px 36px}
+.result>*{position:relative}.result .coord{color:var(--lime)}.result h3{font-size:28px;letter-spacing:-.035em;margin:14px 0 12px}.result p{color:#c8d5e2;line-height:1.65}.result ul{color:#e6eef6;line-height:1.65;padding-left:20px}
+.result a{color:var(--lime);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-height:230px}
+.card .num{font-family:var(--mono);color:var(--teal);font-weight:800}.card h3{font-size:22px;letter-spacing:-.03em;color:var(--navy);margin:18px 0 10px}.card p{color:var(--muted);line-height:1.6;margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.principle{border-top:4px solid var(--teal);background:#fff;border-radius:0 0 18px 18px;padding:22px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle:nth-child(2){border-top-color:var(--lime)}.principle h3{margin:0 0 10px;color:var(--navy)}.principle p{margin:0;color:var(--muted);line-height:1.6}
+.index-list{margin-top:34px;border-top:1px solid var(--line)}
+.index-list a{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.index-list .n{font-family:var(--mono);color:var(--teal);font-weight:800}.index-list strong{font-size:20px;color:var(--navy)}.index-list span{color:var(--muted)}.index-list .arrow{font-size:22px;color:var(--teal)}
+footer{background:var(--navy);color:#c8d5e2}.footer-inner{max-width:1180px;margin:auto;padding:42px 24px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer strong{color:#fff}.pc{font-weight:900;color:#fff}.pc span{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:900px){
+  nav{display:none;position:absolute;left:16px;right:16px;top:68px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;flex-direction:column;box-shadow:0 18px 40px rgba(11,31,58,.14)}
+  nav.open{display:flex}.menu-button{display:block}.hero-inner{grid-template-columns:1fr;padding-top:54px}.diagnostic{grid-template-columns:1fr}.result{position:static}
+  .cards,.principles{grid-template-columns:1fr}.legend{grid-template-columns:1fr}.index-list a{grid-template-columns:44px 1fr}.index-list .arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#inicio" aria-label="Código Norte, início">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Símbolo Código Norte"><rect width="120" height="120" rx="26" fill="#0b1f3a"/><path d="M31 93V31L81 85V29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 10L96 31L81 26L66 31Z" fill="#b7e33c"/><circle cx="31" cy="93" r="8" fill="#00a887"/></svg>
+      Código <span>Norte</span>
+    </a>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Seções da página">
+      <a href="#inicio">Início</a><a href="#carreiras">Carreiras</a><a href="#stacks">Stacks</a><a href="#salarios">Salários</a><a href="#estudos">Como estudar</a><a href="#ia">IA</a><a href="#sobre">Sobre</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Guia informativo · Brasil</div>
+      <h1>Escolha seu caminho em desenvolvimento <em>com menos ruído.</em></h1>
+      <p class="lead">Não existe uma stack certa para todo mundo. O Código Norte ajuda você a comparar carreiras, tecnologias, tipos de empresa e salários — com fontes, trade-offs e um próximo passo que caiba na sua realidade.</p>
+      <p class="signature">Código Norte — <span>carreiras, stacks e salários para quem está começando em desenvolvimento.</span></p>
+      <div class="actions">
+        <a class="button primary" href="#diagnostico">Começar pelo meu momento ↓</a>
+        <a class="button secondary" href="#indice">Ver o mapa da página</a>
+      </div>
+      <p class="micro">Sem promessa de vaga, sem ranking absoluto de linguagem e sem transformar ansiedade em método de estudo.</p>
+    </div>
+
+    <aside class="map-card" aria-label="Mapa conceitual do Código Norte">
+      <div class="map-head"><strong>Seu ponto de partida não é seu destino.</strong><span class="coord">N ↑</span></div>
+      <div class="route">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Rota com nós de fundamentos, carreira, stack, portfólio e primeira oportunidade">
+          <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#294563" stroke-width="1"/></pattern></defs>
+          <rect width="520" height="300" rx="18" fill="url(#grid)"/>
+          <path d="M58 248 C130 248 128 178 196 178 S292 226 348 154 S430 72 458 52" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="58" cy="248" r="13" fill="#00a887"/><circle cx="196" cy="178" r="10" fill="#00a887"/><circle cx="348" cy="154" r="10" fill="#b7e33c"/>
+          <path d="M458 24 L482 58 L458 50 L434 58Z" fill="#b7e33c"/>
+          <g font-family="Inter, Arial, sans-serif" font-size="15" fill="#e6eef6" font-weight="700">
+            <text x="38" y="284">Fundamentos</text><text x="166" y="150">Carreira</text><text x="318" y="126">Stack</text><text x="404" y="92">Portfólio</text>
+          </g>
+          <g font-family="ui-monospace, monospace" font-size="12" fill="#8fa6bd"><text x="24" y="34">x: momento atual</text><text x="386" y="284">y: próximo passo</text></g>
+        </svg>
+      </div>
+      <div class="legend">
+        <div><b>Dados com fonte</b><span>Período, amostra, escopo e limitações visíveis.</span></div>
+        <div><b>IA como amplificador</b><span>Fundamentos primeiro; produtividade com revisão e testes.</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<main id="conteudo">
+  <section id="diagnostico" aria-labelledby="diagnostico-title">
+    <div class="section-kicker">01 · Por onde começar</div>
+    <h2 id="diagnostico-title">Comece pelo seu momento, não pelo hype da semana.</h2>
+    <p class="section-lead">Responda três perguntas para receber uma direção inicial. Isto não é um teste vocacional nem uma sentença: é um ponto de partida para explorar a página com foco.</p>
+
+    <div class="diagnostic">
+      <div class="panel">
+        <div class="question" data-question="momento">
+          <h3>Onde você está agora?</h3>
+          <div class="chips">
+            <button class="chip" aria-pressed="true" data-value="comecando">Estou começando</button>
+            <button class="chip" aria-pressed="false" data-value="estudando">Já estudo programação</button>
+            <button class="chip" aria-pressed="false" data-value="vaga">Busco estágio ou vaga júnior</button>
+          </div>
+        </div>
+        <div class="question" data-question="interesse">
+          <h3>O que mais chama sua atenção?</h3>
+          <div class="chips">
+            <button class="chip" aria-pressed="true" data-value="web">Criar sites e sistemas</button>
+            <button class="chip" aria-pressed="false" data-value="qualidade">Testar e garantir qualidade</button>
+            <button class="chip" aria-pressed="false" data-value="infra">Infraestrutura e cloud</button>
+            <button class="chip" aria-pressed="false" data-value="dados">Dados</button>
+            <button class="chip" aria-pressed="false" data-value="mobile">Aplicativos mobile</button>
+            <button class="chip" aria-pressed="false" data-value="seguranca">Segurança</button>
+          </div>
+        </div>
+        <div class="question" data-question="empresa">
+          <h3>Que ambiente parece combinar com você?</h3>
+          <div class="chips">
+            <button class="chip" aria-pressed="true" data-value="produto">Produto/startup</button>
+            <button class="chip" aria-pressed="false" data-value="grande">Grande empresa</button>
+            <button class="chip" aria-pressed="false" data-value="fabrica">Fábrica de software</button>
+            <button class="chip" aria-pressed="false" data-value="publico">Setor público</button>
+            <button class="chip" aria-pressed="false" data-value="indefinido">Ainda não sei</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result" aria-live="polite">
+        <div class="coord">DIREÇÃO INICIAL</div>
+        <h3 id="resultTitle">Web/full stack com fundamentos sólidos</h3>
+        <p id="resultText">Para quem está começando e quer criar sites e sistemas, uma rota web permite enxergar o produto inteiro: interface, APIs, banco de dados, testes e deploy.</p>
+        <ul id="resultList">
+          <li>Comece por lógica, Git, HTML, CSS e JavaScript.</li>
+          <li>Depois compare TypeScript/React/Node.js com outras stacks.</li>
+          <li>Construa um projeto pequeno, testado e publicado.</li>
+        </ul>
+        <p><a href="#carreiras">Explorar carreiras e stacks →</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="carreiras" aria-labelledby="carreiras-title">
+    <div class="section-kicker">02 · Carreiras e stacks</div>
+    <h2 id="carreiras-title">A melhor stack depende da carreira, da empresa e do seu momento.</h2>
+    <p class="section-lead">Em vez de declarar uma linguagem vencedora, o Código Norte compara demanda, curva de aprendizado, tipos de empresa, salário e facilidade de entrada.</p>
+    <div class="cards">
+      <article class="card"><div class="num">WEB / FULL STACK</div><h3>Construir o produto inteiro</h3><p>Front-end, back-end, APIs, banco de dados, testes e deploy. Exemplos: TypeScript/React/Node.js, Java/Spring, C#/.NET, Python e PHP.</p></article>
+      <article class="card"><div class="num">QA / AUTOMAÇÃO</div><h3>Proteger a qualidade</h3><p>Testes exploratórios, funcionais, regressivos e automatizados com ferramentas como Playwright e Cypress, além de análise de risco.</p></article>
+      <article class="card"><div class="num">DEVOPS / CLOUD</div><h3>Colocar software no ar</h3><p>Linux, redes, Docker, CI/CD, observabilidade e cloud. Uma área forte, mas que pede base sólida de sistemas.</p></article>
+      <article class="card"><div class="num">MOBILE</div><h3>Experiências no bolso</h3><p>Android/Kotlin, iOS/Swift, React Native e Flutter, com atenção a publicação, performance e dispositivos reais.</p></article>
+      <article class="card"><div class="num">DADOS</div><h3>Transformar dados em decisão</h3><p>Análise/BI, engenharia de dados e ciência de dados são caminhos diferentes, com ferramentas e entradas distintas.</p></article>
+      <article class="card"><div class="num">SEGURANÇA</div><h3>Defender sistemas e pessoas</h3><p>AppSec, SOC, testes ofensivos, cloud security e governança. Fundamentos de redes e sistemas vêm antes das ferramentas.</p></article>
+    </div>
+  </section>
+
+  <section id="salarios" aria-labelledby="salarios-title">
+    <div class="section-kicker">03 · Salários e metodologia</div>
+    <h2 id="salarios-title">Número sem fonte é só ansiedade com formatação bonita.</h2>
+    <p class="section-lead">As estimativas serão apresentadas com fonte, período, região, nível, regime de contratação e limitações. Quando não houver dados defensáveis, a página dirá “dados insuficientes” em vez de inventar precisão.</p>
+    <div class="principles">
+      <article class="principle"><h3>Faixas, não falsa precisão</h3><p>Medianas e intervalos ajudam mais do que um valor único fora de contexto.</p></article>
+      <article class="principle"><h3>CLT, PJ e estágio separados</h3><p>Bolsa de estágio, salário CLT e remuneração PJ não são diretamente comparáveis.</p></article>
+      <article class="principle"><h3>Brasil e estados com critério</h3><p>Recortes estaduais só aparecem quando a amostra sustenta a leitura.</p></article>
+    </div>
+  </section>
+
+  <section id="estudos" aria-labelledby="estudos-title">
+    <div class="section-kicker">04 · Estudos, menos ruído e IA</div>
+    <h2 id="estudos-title">Estude fundamentos. Use IA para ir mais longe, não para pular o caminho.</h2>
+    <p class="section-lead">Recuperação ativa, repetição espaçada, prática deliberada e projetos reais. Ao mesmo tempo, filtre conteúdo feito para gerar urgência, comparação e medo de ficar para trás.</p>
+    <div class="principles">
+      <article class="principle"><h3>Aprender de verdade</h3><p>Explique, pratique sem consultar, revise erros e volte ao conteúdo em intervalos crescentes.</p></article>
+      <article class="principle"><h3>Filtrar o ruído</h3><p>Limite frentes simultâneas, defina um período de foco e transforme consumo em projeto.</p></article>
+      <article class="principle" id="ia"><h3>IA com critério</h3><p>Entenda o problema, peça alternativas, confira a documentação, revise segurança e rode testes.</p></article>
+    </div>
+  </section>
+
+  <section id="indice" aria-labelledby="indice-title">
+    <div class="section-kicker">Mapa da página única</div>
+    <h2 id="indice-title">Tudo em uma página, sem dispersar você em vinte abas.</h2>
+    <div class="index-list">
+      <a href="#diagnostico"><span class="n">01</span><span><strong>Por onde começar</strong><br><span>Diagnóstico rápido e direção inicial</span></span><span class="arrow">→</span></a>
+      <a href="#carreiras"><span class="n">02</span><span><strong>Carreiras</strong><br><span>Web, QA, DevOps, mobile, dados e segurança</span></span><span class="arrow">→</span></a>
+      <a href="#stacks"><span class="n">03</span><span><strong>Stacks</strong><br><span>Comparadores por demanda, empresa e aprendizado</span></span><span class="arrow">→</span></a>
+      <a href="#salarios"><span class="n">04</span><span><strong>Salários</strong><br><span>Estimativas com fontes e limitações</span></span><span class="arrow">→</span></a>
+      <a href="#estudos"><span class="n">05</span><span><strong>Como estudar</strong><br><span>Técnicas com evidência e plano de ação</span></span><span class="arrow">→</span></a>
+      <a href="#sobre"><span class="n">06</span><span><strong>Sobre o projeto</strong><br><span>Metodologia, fontes e quem constrói o Código Norte</span></span><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section id="sobre" aria-labelledby="sobre-title">
+    <div class="section-kicker">Sobre o projeto</div>
+    <h2 id="sobre-title">Construído em público, com experiência real e limites claros.</h2>
+    <p class="section-lead">O Código Norte é um projeto de Pedro Conhasca, desenvolvedor full stack júnior, com experiência em sistemas web, React, TypeScript, Node.js, APIs, testes automatizados e code reviews com apoio de IA. Conteúdos fora da experiência direta serão apresentados como curadoria baseada em fontes verificáveis — não como especialidade fingida.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>Código Norte</strong><br>Carreiras, stacks e salários para quem está começando em desenvolvimento.</div>
+    <div>Projeto e desenvolvimento<br><span class="pc">PC<span>.</span></span> Pedro Conhasca</div>
+  </div>
+</footer>
+
+<script>
+const menuButton=document.getElementById('menuButton');
+const menu=document.getElementById('menu');
+menuButton.addEventListener('click',()=>{
+  const open=menu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(open));
+});
+menu.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')});
+
+const progress=document.getElementById('progress');
+const updateProgress=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+};
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+const state={momento:'comecando',interesse:'web',empresa:'produto'};
+const routes={
+  web:{title:'Web/full stack com fundamentos sólidos',text:'Para quem quer criar sites e sistemas, uma rota web permite enxergar o produto inteiro: interface, APIs, banco de dados, testes e deploy.',items:['Comece por lógica, Git, HTML, CSS e JavaScript.','Depois compare TypeScript/React/Node.js com outras stacks.','Construa um projeto pequeno, testado e publicado.']},
+  qualidade:{title:'QA e automação com olhar de produto',text:'Qualidade combina investigação, risco, comunicação e automação. É uma entrada forte para quem gosta de entender sistemas e encontrar falhas antes do usuário.',items:['Estude fundamentos de testes e análise de risco.','Pratique testes exploratórios, funcionais e regressivos.','Automatize fluxos críticos com Playwright ou Cypress.']},
+  infra:{title:'DevOps depois de uma base forte de sistemas',text:'Cloud e automação fazem mais sentido quando você entende Linux, redes, processos, logs e como uma aplicação funciona em produção.',items:['Comece por Linux, redes, Git e uma linguagem de script.','Aprenda Docker e CI/CD em projetos pequenos.','Depois compare AWS, Azure e GCP por tipo de empresa.']},
+  dados:{title:'Dados: primeiro descubra qual caminho',text:'Análise/BI, engenharia de dados e ciência de dados pedem formações diferentes. SQL e estatística básica ajudam em todos eles.',items:['Comece por SQL, planilhas e visualização.','Estude Python e estatística com projetos reais.','Compare BI, engenharia e ciência de dados antes de especializar.']},
+  mobile:{title:'Mobile com foco em produto e publicação',text:'Aplicativos exigem interface, estado, APIs, performance e publicação nas lojas. A escolha entre nativo e multiplataforma depende da empresa-alvo.',items:['Aprenda fundamentos de programação e APIs.','Compare Kotlin, Swift, React Native e Flutter.','Publique um app pequeno e teste em dispositivo real.']},
+  seguranca:{title:'Segurança com fundamentos de sistemas',text:'Segurança não começa pela ferramenta da moda. Redes, sistemas operacionais, web e programação formam a base para defender ou testar sistemas.',items:['Estude redes, Linux, web e programação.','Pratique em laboratórios autorizados.','Explore AppSec, SOC, cloud security e governança.']}
+};
+const momentText={
+  comecando:'Você está no começo: priorize clareza e constância antes de acumular frameworks.',
+  estudando:'Você já estuda: transforme conteúdo em projeto, testes e portfólio verificável.',
+  vaga:'Você busca oportunidade: conecte estudo, evidências públicas e requisitos reais das vagas.'
+};
+const companyText={
+  produto:'Em produto/startup, versatilidade e entrega rápida costumam pesar.',
+  grande:'Em grandes empresas, processos, legado e especialização podem pesar mais.',
+  fabrica:'Em fábricas de software, adaptabilidade entre projetos e stacks é valiosa.',
+  publico:'No setor público, estabilidade, normas e sistemas legados fazem parte do contexto.',
+  indefinido:'Sem empresa-alvo definida, compare contextos antes de fechar a stack.'
+};
+function renderResult(){
+  const route=routes[state.interesse];
+  document.getElementById('resultTitle').textContent=route.title;
+  document.getElementById('resultText').textContent=route.text+' '+momentText[state.momento]+' '+companyText[state.empresa];
+  document.getElementById('resultList').innerHTML=route.items.map(item=>'<li>'+item+'</li>').join('');
+}
+document.querySelectorAll('.question').forEach(group=>{
+  group.addEventListener('click',event=>{
+    const button=event.target.closest('.chip');if(!button)return;
+    group.querySelectorAll('.chip').forEach(chip=>chip.setAttribute('aria-pressed','false'));
+    button.setAttribute('aria-pressed','true');
+    state[group.dataset.question]=button.dataset.value;
+    renderResult();
+  });
+});
+renderResult();
+</script>
+</body>
+</html>

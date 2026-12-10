@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Código Norte</title>
+  <rect width="120" height="120" fill="#0B1F3A"/>
+  <path d="M31 93V31L81 85V29" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81 10L96 31L81 26L66 31Z" fill="#B7E33C"/>
+  <circle cx="31" cy="93" r="8" fill="#00A887"/>
+</svg>
